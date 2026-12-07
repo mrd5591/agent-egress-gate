@@ -29,7 +29,7 @@ RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/egressgate ./cmd/e
 # The gate reads its policy from a file or from the environment and writes its
 # audit log to stdout, so it needs nothing writable. The task definition runs
 # it with a read-only root filesystem.
-FROM alpine:3.24@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 RUN apk add --no-cache ca-certificates \
     && addgroup -g 65532 -S gate \
